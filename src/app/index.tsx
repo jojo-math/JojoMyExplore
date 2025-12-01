@@ -1,3 +1,6 @@
+import { Ionicons } from "@expo/vector-icons";
+import { Link } from "expo-router";
+import React from "react";
 import { Text, View } from "react-native";
 
 export default function Index() {
@@ -9,7 +12,14 @@ export default function Index() {
         alignItems: "center",
       }}
     >
-      <Text className="font-bold text-2xl">Edit app/index.tsx to edit this screen.</Text>
+      <Text className="font-bold text-2xl">Mon Explorateur</Text>
+      <View className="flex-row items-center space-x-4 mt-4 gap-2">
+        <Ionicons name="earth" size={32} color="blue" />
+        <Link href={"/CountryView"} className="text-2xl text-blue-600 active:underline">Liste des pays d&apos;Afrique</Link>
+      </View>
+      <Text className="mt-10 text-center px-4">
+        Signature 
+      </Text>
     </View>
   );
 }
