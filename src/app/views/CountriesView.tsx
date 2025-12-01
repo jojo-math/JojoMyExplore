@@ -1,14 +1,15 @@
+import { ICountry } from '@/src/interfaces/Country';
 import { Ionicons } from '@expo/vector-icons';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActionSheetIOS, Alert, FlatList, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CountryCard from '../../components/CountryCard';
 import SkeletonCountry from '../../components/SkeletonCountry';
-import { Country, fetchAfricanCountries } from '../../services/api.service';
+import { fetchAfricanCountries } from '../../services/api.service';
 import { getCountries, initDB, saveCountries } from '../../services/sqlite.service';
 
 export default function CountriesView() {
-  const [countries, setCountries] = useState<Country[]>([]);
+  const [countries, setCountries] = useState<ICountry[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'AZ' | 'ZA' | 'POP15'>('AZ');
@@ -122,9 +123,9 @@ export default function CountriesView() {
           data={filteredCountries}
           keyExtractor={(item) => item.cca3}
           numColumns={2}
-          contentContainerStyle={{ padding: 8 }}
+          contentContainerStyle={{ padding: 4 }}
           renderItem={({ item }) => (
-            <CountryCard name={item.name.common} flag={item.flags.png} population={item.population} />
+            <CountryCard name={item.name} flags={item.flags} population={item.population} cca3={item.cca3} />
           )}
           columnWrapperStyle={{ justifyContent: 'space-between' }}
           ListEmptyComponent={
