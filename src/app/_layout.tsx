@@ -6,6 +6,7 @@ export default function RootLayout() {
       <Stack.Screen name="index" options={{ title: "Accueil" }} />
       
       <Stack.Screen name="views/CountriesView" options={{ title: "Liste des pays" }} />
+      <Stack.Screen name="views/UniversitiesView" options={{ title: "Universités" }} />
     </Stack>
   );
 }

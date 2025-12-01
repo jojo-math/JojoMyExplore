@@ -17,6 +17,12 @@ export const initDB = async () => {
       flag TEXT NOT NULL,
       population INTEGER NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS universities (
+      name TEXT NOT NULL,
+      country TEXT NOT NULL,
+      web_pages TEXT NOT NULL,
+      PRIMARY KEY (name, country)
+    );
   `);
 };
 
@@ -50,5 +56,39 @@ export const getCountries = async (): Promise<any[]> => {
   } catch (e) {
       console.error("Error getting countries", e);
       return [];
+  }
+};
+
+export const saveUniversities = async (countryName: string, universities: any[]) => {
+  if (!db) return;
+  try {
+    await db.withTransactionAsync(async () => {
+      // Optional: Clear old data for this country to avoid stale data if API returns fewer items
+      // await db.runAsync('DELETE FROM universities WHERE country = ?', [countryName]);
+      
+      for (const uni of universities) {
+        await db.runAsync(
+          'INSERT OR REPLACE INTO universities (name, country, web_pages) VALUES (?, ?, ?)',
+          [uni.name, countryName, JSON.stringify(uni.web_pages)]
+        );
+      }
+    });
+  } catch (e) {
+    console.error("Error saving universities", e);
+  }
+};
+
+export const getUniversities = async (countryName: string): Promise<any[]> => {
+  if (!db) return [];
+  try {
+    const result = await db.getAllAsync('SELECT * FROM universities WHERE country = ?', [countryName]);
+    return result.map((row: any) => ({
+      name: row.name,
+      country: row.country,
+      web_pages: JSON.parse(row.web_pages)
+    }));
+  } catch (e) {
+    console.error("Error getting universities", e);
+    return [];
   }
 };

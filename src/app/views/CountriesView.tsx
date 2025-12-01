@@ -1,7 +1,8 @@
 import { ICountry } from '@/src/interfaces/Country';
 import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActionSheetIOS, Alert, FlatList, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActionSheetIOS, Alert, FlatList, Platform, Pressable, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CountryCard from '../../components/CountryCard';
 import SkeletonCountry from '../../components/SkeletonCountry';
@@ -9,6 +10,7 @@ import { fetchAfricanCountries } from '../../services/api.service';
 import { getCountries, initDB, saveCountries } from '../../services/sqlite.service';
 
 export default function CountriesView() {
+  const router = useRouter();
   const [countries, setCountries] = useState<ICountry[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -125,7 +127,9 @@ export default function CountriesView() {
           numColumns={2}
           contentContainerStyle={{ padding: 4 }}
           renderItem={({ item }) => (
-            <CountryCard name={item.name} flags={item.flags} population={item.population} cca3={item.cca3} />
+            <Pressable onPress={() => router.push({ pathname: '/views/UniversitiesView', params: { countryName: item.name.common } })}>
+              <CountryCard name={item.name} flags={item.flags} population={item.population} cca3={item.cca3} />
+            </Pressable>
           )}
           columnWrapperStyle={{ justifyContent: 'space-between' }}
           ListEmptyComponent={
