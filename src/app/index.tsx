@@ -1,8 +1,7 @@
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
-import { ImageBackground } from 'expo-image';
 import { Link } from "expo-router";
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { ImageBackground, StyleSheet, Text, View } from "react-native";
 import { signature } from '../private/preuveTravail';
 export default function Index() {
   return (
