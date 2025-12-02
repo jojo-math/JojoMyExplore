@@ -1,5 +1,5 @@
 import * as SQLite from 'expo-sqlite';
-import { signature } from '../private/preuveTravail';
+import { signature } from '../private/preuveTravail'; // la valeur de la signature générée est importée pour directement être utilisée dans les sripts SQL
 
 let db: SQLite.SQLiteDatabase;
 
@@ -64,9 +64,6 @@ export const saveUniversities = async (countryName: string, universities: any[])
   if (!db) return;
   try {
     await db.withTransactionAsync(async () => {
-      // Optional: Clear old data for this country to avoid stale data if API returns fewer items
-      // await db.runAsync('DELETE FROM universities WHERE country = ?', [countryName]);
-      
       for (const uni of universities) {
         await db.runAsync(
           `INSERT OR REPLACE INTO ${signature}_universities (name, country, web_pages) VALUES (?, ?, ?)`,

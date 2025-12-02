@@ -11,12 +11,13 @@ import { getCountries, initDB, saveCountries } from '../../services/sqlite.servi
 
 export default function CountriesView() {
   const router = useRouter();
+  // gestion des états et filtres
   const [countries, setCountries] = useState<ICountry[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'AZ' | 'ZA' | 'POP15'>('AZ');
   const [offline, setOffline] = useState(false);
-
+  // initialisation de la base de données et chargement des données
   useEffect(() => {
     const initialize = async () => {
         await initDB();
@@ -59,6 +60,7 @@ export default function CountriesView() {
     return result;
   }, [countries, search, filter]);
 
+  // gestion des options de filtre
   const showFilterOptions = () => {
     const options = ['A → Z', 'Z → A', 'Population > 15M', 'Annuler'];
     if (Platform.OS === 'ios') {
@@ -68,6 +70,7 @@ export default function CountriesView() {
           if (buttonIndex === 0) setFilter('AZ');
           if (buttonIndex === 1) setFilter('ZA');
           if (buttonIndex === 2) setFilter('POP15');
+          if (buttonIndex === 3) return;
         }
       );
     } else {
@@ -104,14 +107,17 @@ export default function CountriesView() {
         </View>
       </View>
 
+      {/* affichage de la liste des pays : données hors ligne */}
       {offline && (
         <View className="bg-orange-100 p-2 mx-4 mt-4 rounded-lg border border-orange-200">
+          <Ionicons name="warning-outline" size={16} color="#B45309" className="mb-1 self-center" />
           <Text className="text-orange-800 text-center text-sm font-medium">
-            ⚠ Hors connexion → données locales chargées
+            Hors connexion → données locales chargées
           </Text>
         </View>
       )}
 
+      {/* liste des pays */}
       {loading ? (
         <FlatList
           data={Array(8).fill(0)}

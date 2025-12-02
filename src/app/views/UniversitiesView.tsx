@@ -3,15 +3,20 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { Alert, FlatList, Linking, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { fetchUniversities, University } from '../../services/api.service';
+import UniversityCard from '../../components/UniversityCard';
+import { IUniversity } from '../../interfaces/University';
+import { fetchUniversities } from '../../services/api.service';
 import { getUniversities, saveUniversities } from '../../services/sqlite.service';
 
 export default function UniversitiesView() {
+  // récupération du paramètre countryName depuis l'URL
   const { countryName } = useLocalSearchParams<{ countryName: string }>();
-  const [universities, setUniversities] = useState<University[]>([]);
+  // gestion des états et chargements
+  const [universities, setUniversities] = useState<IUniversity[]>([]);
   const [loading, setLoading] = useState(true);
   const [offline, setOffline] = useState(false);
 
+  // chargement des données à chaque changement de countryName
   useEffect(() => {
     if (countryName) {
       loadData();
@@ -47,6 +52,7 @@ export default function UniversitiesView() {
     }
   };
 
+  // affichage du skeleton pendant le chargement
   const renderSkeleton = () => (
     <View className="bg-white p-4 mb-2 rounded-lg shadow-sm animate-pulse">
       <View className="h-6 bg-gray-200 rounded w-3/4 mb-2" />
@@ -55,13 +61,15 @@ export default function UniversitiesView() {
   );
 
   return (
+    // affichage suivant le même modèle que CountriesView.tsx
     <SafeAreaView className="flex-1 bg-gray-50" edges={['bottom']}>
       <Stack.Screen options={{ title: `Universités - ${countryName}` }} />
       
       {offline && (
         <View className="bg-orange-100 p-2 mx-4 mt-4 rounded-lg border border-orange-200">
+          <Ionicons name="warning-outline" size={16} color="#B45309" className="mb-1 self-center" />
           <Text className="text-orange-800 text-center text-sm font-medium">
-            ⚠ Hors connexion → données locales chargées
+            Hors connexion → données locales chargées
           </Text>
         </View>
       )}
@@ -83,15 +91,7 @@ export default function UniversitiesView() {
               onPress={() => openWebsite(item.web_pages?.[0])}
               className="bg-white p-4 mb-3 rounded-lg shadow-sm border border-gray-100 active:bg-gray-50"
             >
-              <View className="flex-row justify-between items-center">
-                <View className="flex-1 mr-2">
-                  <Text className="text-base font-semibold text-gray-800 mb-1">{item.name}</Text>
-                  <Text className="text-sm text-blue-600 truncate">
-                    {item.web_pages?.[0] || 'Pas de site web'}
-                  </Text>
-                </View>
-                <Ionicons name="chevron-forward" size={20} color="#9CA3AF" />
-              </View>
+              <UniversityCard name={item.name} country={item.country} web_pages={item.web_pages} />
             </TouchableOpacity>
           )}
           ListEmptyComponent={

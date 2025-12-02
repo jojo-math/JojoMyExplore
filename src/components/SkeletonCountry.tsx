@@ -3,8 +3,10 @@ import { View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
 export default function SkeletonCountry() {
+  // animation d'opacité pour l'effet de skeleton loading
   const opacity = useSharedValue(0.5);
 
+  // démarrage de l'animation au montage du composant
   useEffect(() => {
     opacity.value = withRepeat(
       withSequence(withTiming(1, { duration: 1000 }), withTiming(0.5, { duration: 1000 })),
@@ -12,7 +14,9 @@ export default function SkeletonCountry() {
       true
     );
   }, []);
-
+  
+  // style animé basé sur l'opacité
+  
   const animatedStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
 
   return (
