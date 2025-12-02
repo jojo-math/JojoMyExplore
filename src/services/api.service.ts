@@ -9,7 +9,7 @@ const apiUniversity = axios.create({
     baseURL: "http://universities.hipolabs.com/",
 });
 export const fetchAfricanCountries = async (): Promise<ICountry[]> => {
-  return apiCountry.get(`africa?fields=name,flags,population,cca3`).then(response => response.data);
+  return apiCountry.get(`region/africa?fields=name,flags,population,cca3`).then(response => response.data);
 };
 
 export const fetchUniversities = async (countryName: string): Promise<IUniversity[]> => {

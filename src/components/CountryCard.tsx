@@ -9,8 +9,9 @@ export default function CountryCard({ name, flags, population, cca3 }: ICountry)
       <View className="flex bg-white rounded-lg shadow-md p-3 flex-1 items-center m-2">
         <Image 
             source={{ uri: flags?.png }} 
-            className="w-24 h-16 rounded-sm mb-2 bg-gray-100" 
-            resizeMode="cover" 
+            style={{ width: 96, height: 64 }}
+            // className="rounded-sm mb-2 bg-gray-100" 
+            // resizeMode="cover" 
         />
         <Text className="text-center font-bold text-base mb-1 text-gray-800" numberOfLines={1}>
             {name.common + " (" + cca3 + ")"}
