@@ -6,7 +6,7 @@ let db: SQLite.SQLiteDatabase;
 try {
     db = SQLite.openDatabaseSync('countries.db');
 } catch (e) {
-    console.log("Error opening DB synchronously, might be in a managed workflow without proper setup or web", e);
+    console.log("Erreur lors de la synchronisation à la base de données", e);
 }
 
 export const initDB = async () => {
@@ -72,7 +72,7 @@ export const saveUniversities = async (countryName: string, universities: any[])
       }
     });
   } catch (e) {
-    console.error("Error saving universities", e);
+    console.error("Erreur lors de l'enregistrement des universités", e);
   }
 };
 
@@ -86,7 +86,7 @@ export const getUniversities = async (countryName: string): Promise<any[]> => {
       web_pages: JSON.parse(row.web_pages)
     }));
   } catch (e) {
-    console.error("Error getting universities", e);
+    console.error("Erreur lors de la récupération des universités", e);
     return [];
   }
 };
