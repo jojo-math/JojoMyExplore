@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import UniversityCard from '../../components/UniversityCard';
 import { IUniversity } from '../../interfaces/University';
 import { fetchUniversities } from '../../services/api.service';
-import { getUniversities, saveUniversities } from '../../services/sqlite.service';
+import { getUniversities, saveUniversities } from '../../services/database.service';
 
 export default function UniversitiesView() {
   // récupération du paramètre countryName depuis l'URL

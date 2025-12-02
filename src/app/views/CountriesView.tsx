@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import CountryCard from '../../components/CountryCard';
 import SkeletonCountry from '../../components/SkeletonCountry';
 import { fetchAfricanCountries } from '../../services/api.service';
-import { getCountries, initDB, saveCountries } from '../../services/sqlite.service';
+import { getCountries, initDB, saveCountries } from '../../services/database.service';
 
 export default function CountriesView() {
   const router = useRouter();
