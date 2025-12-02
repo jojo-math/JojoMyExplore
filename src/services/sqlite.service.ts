@@ -1,4 +1,5 @@
 import * as SQLite from 'expo-sqlite';
+import { signature } from '../private/preuveTravail';
 
 let db: SQLite.SQLiteDatabase;
 
@@ -11,13 +12,13 @@ try {
 export const initDB = async () => {
   if (!db) return;
   await db.execAsync(`
-    CREATE TABLE IF NOT EXISTS countries (
+    CREATE TABLE IF NOT EXISTS ${signature}_countries (
       cca3 TEXT PRIMARY KEY NOT NULL,
       name TEXT NOT NULL,
       flag TEXT NOT NULL,
       population INTEGER NOT NULL
     );
-    CREATE TABLE IF NOT EXISTS universities (
+    CREATE TABLE IF NOT EXISTS ${signature}_universities (
       name TEXT NOT NULL,
       country TEXT NOT NULL,
       web_pages TEXT NOT NULL,
@@ -33,7 +34,7 @@ export const saveCountries = async (countries: any[]) => {
       await db.withTransactionAsync(async () => {
         for (const country of countries) {
           await db.runAsync(
-            'INSERT OR REPLACE INTO countries (cca3, name, flag, population) VALUES (?, ?, ?, ?)',
+            `INSERT OR REPLACE INTO ${signature}_countries (cca3, name, flag, population) VALUES (?, ?, ?, ?)`,
             [country.cca3, country.name.common, country.flags.png, country.population]
           );
         }
@@ -46,7 +47,7 @@ export const saveCountries = async (countries: any[]) => {
 export const getCountries = async (): Promise<any[]> => {
   if (!db) return [];
   try {
-      const result = await db.getAllAsync('SELECT * FROM countries');
+      const result = await db.getAllAsync(`SELECT * FROM ${signature}_countries`);
       return result.map((row: any) => ({
         name: { common: row.name },
         flags: { png: row.flag },
@@ -68,7 +69,7 @@ export const saveUniversities = async (countryName: string, universities: any[])
       
       for (const uni of universities) {
         await db.runAsync(
-          'INSERT OR REPLACE INTO universities (name, country, web_pages) VALUES (?, ?, ?)',
+          `INSERT OR REPLACE INTO ${signature}_universities (name, country, web_pages) VALUES (?, ?, ?)`,
           [uni.name, countryName, JSON.stringify(uni.web_pages)]
         );
       }
@@ -81,7 +82,7 @@ export const saveUniversities = async (countryName: string, universities: any[])
 export const getUniversities = async (countryName: string): Promise<any[]> => {
   if (!db) return [];
   try {
-    const result = await db.getAllAsync('SELECT * FROM universities WHERE country = ?', [countryName]);
+    const result = await db.getAllAsync(`SELECT * FROM ${signature}_universities WHERE country = ?`, [countryName]);
     return result.map((row: any) => ({
       name: row.name,
       country: row.country,

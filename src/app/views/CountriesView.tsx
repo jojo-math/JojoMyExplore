@@ -127,7 +127,7 @@ export default function CountriesView() {
           numColumns={2}
           contentContainerStyle={{ padding: 4 }}
           renderItem={({ item }) => (
-            <Pressable onPress={() => router.push({ pathname: '/views/UniversitiesView', params: { countryName: item.name.common } })}>
+            <Pressable className="flex-1" onPress={() => router.push({ pathname: '/views/UniversitiesView', params: { countryName: item.name.common } })}>
               <CountryCard name={item.name} flags={item.flags} population={item.population} cca3={item.cca3} />
             </Pressable>
           )}
